@@ -1,1 +1,61 @@
-test
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/ontology/> .
+
+ex:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A human being"@en .
+
+ex:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "An organization or company"@en .
+
+ex:Project a owl:Class ;
+    rdfs:label "Project"@en ;
+    rdfs:comment "A research or development project"@en .
+
+ex:name a owl:DatatypeProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "name"@en .
+
+ex:age a owl:DatatypeProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range xsd:integer ;
+    rdfs:label "age"@en .
+
+ex:worksFor a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Organization ;
+    rdfs:label "works for"@en .
+
+ex:memberOf a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Project ;
+    rdfs:label "member of"@en .
+
+ex:managedBy a owl:ObjectProperty ;
+    rdfs:domain ex:Project ;
+    rdfs:range ex:Person ;
+    rdfs:label "managed by"@en .
+
+ex:alice a ex:Person ;
+    ex:name "Alice Smith" ;
+    ex:age 30 ;
+    ex:worksFor ex:fraunhofer ;
+    ex:memberOf ex:ontologyProject .
+
+ex:bob a ex:Person ;
+    ex:name "Bob Johnson" ;
+    ex:age 35 ;
+    ex:worksFor ex:fraunhofer ;
+    ex:memberOf ex:ontologyProject .
+
+ex:fraunhofer a ex:Organization ;
+    ex:name "Fraunhofer FIT" .
+
+ex:ontologyProject a ex:Project ;
+    ex:name "OntoEditor Development" ;
+    ex:managedBy ex:alice .
